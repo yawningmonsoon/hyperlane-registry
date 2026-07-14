@@ -1,5 +1,35 @@
 # @hyperlane-xyz/registry
 
+## 25.4.0
+
+### Minor Changes
+
+- aaf4c69: - Add nexus and tea to default ISMs
+  - Add enigma to aleo and tron
+  - Add luganodes to aleo and tron
+- a4576a8: Deprecated 21 mainnet chains that are ready for removal in H1 2026. Marked the following chains as disabled in their metadata: ancient8, arcadia, astar, chilizmainnet, coredao, cyber, flare, fusemainnet, gravity, kaia, miraclechain, ontology, opbnb, orderly, rarichain, shibarium, sophon, stride, xai, xrplevm, zetachain.
+- 7996bfe: Unenrolled litchain from the LITKEY warp route ahead of litchain deprecation. Removed the `ethereum|litchain|...` connection from every other spoke's `connections` list.
+
+### Patch Changes
+
+- 291366b: Added missing destinationGas entries for the Aleo SOL, USDC, and USDT warp routes' solanamainnet leg.
+- 418056e: Migrated the ETH, SOL, USDC, USDT, and WBTC Aleo warp routes (mainnet and aleotestnet) to v2 (ARC-20) token programs, added the aleo USDC v2 config, corrected owner addresses on the aleo mainnet, aleotestnet, and sepolia legs (including the WBTC owner), and added missing mailbox and tokenType fields.
+- 9719c06: Added router specific warp fees for moonpay routes
+- 02adfde: Added deploy configs for the CROSS/moonpay staging warp route (USDC/moonpay-staging and USDT/moonpay-staging), deployer-owned crossCollateral mimics of the production route with default ISM, zero fee, and no rebalancing for testing.
+- 80b00aa: Extended USDT/eni with tron
+- d1df686: The interchainSecurityModule config is added for WBTC/incentiv, ETH/krown, USDC/krown, USDT/krown, PB/eni, and evENI/bsc warp routes to match their on-chain custom ISM deployments.
+- 90bf0b0: Fixed the tempo native token metadata: decimals corrected from 18 to 6, and name/symbol updated to pathUSD.
+- 3ea8693: Added fast validator isms to moonpay routes
+- 9b7fa21: - Fixed igra's gasCurrencyCoinGeckoId, which pointed at the unrelated IGRA governance token instead of the native iKAS gas token. Repointed to wrapped-ikas-zealous-swap so the IGP gas oracle prices iKAS correctly.
+- 3951456: Updated the MITO/mitosis warp route proxyAdmin owners on bsc and mitosis to the customer governance timelocks, matching the 2025-09-23 on-chain ownership handoff from the Mitosis customer EOA. bsc proxyAdmin.owner and ownerOverrides.proxyAdmin are now 0x1248163214D9A0D6F02932A245370D3fD9613A82; mitosis are now 0x1248163200964459971c7cC9631909132AD28C27.
+- 0627679: Connected the moonpay combined cross-collateral warp config to the bsc, katana, and polygon USDC/USDT routers so the CCR route is a fully-connected mesh across all 14 tokens.
+- 427cd09: Add USDC/USDT eclipsemainnet FPWR and USDC/paradex, USDC/igra, USDC/radix FPWRs as allowedRebalancingBridges for CROSS/moonpay routes across all overlapping chains (arbitrum, base, ethereum, polygon), enabling BSC rebalancing and additional bridge redundancy.
+- 33638d4: Added 0x2cB236403574301029c7bDDfda133c6e0338a857 as an allowedRebalancer on every EVM leg of the USDC/moonpay-staging and USDT/moonpay-staging routes, alongside the existing MCR signer. The Solana leg is unchanged.
+- a8342d6: Transferred ownership of the USDC/moonpay-staging and USDT/moonpay-staging routes from the personal deployer keys to the standard Hyperlane deployer key. EVM legs are now owned by 0xa7ECcdb9Be08178f896c26b7BbD8C3D4E844d9Ba and the Solana leg by 9bRSUPjfS3xS6n5EfkJzHFTRDa4AHLda8BU2pP4HoWnf.
+- 5889ce0: - Added the `nativeToken.address` field to tempo metadata, pointing at the pathUSD TIP-20 contract (0x20c0000000000000000000000000000000000000). This flags that tempo's gas token is an ERC20 contract rather than a protocol-level native token, so funding/balance tooling should use balanceOf / ERC20 transfers instead of eth_getBalance / native sends.
+- e5964be: Updated the Nesa chain logo.
+- 1747cc2: Updated the NESA (NES) warp route token logo.
+
 ## 25.3.0
 
 ### Minor Changes
